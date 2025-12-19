@@ -1,0 +1,175 @@
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #000;
+      color: #fff;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      overflow: hidden;
+    }
+
+    #ar-container { position: fixed; inset: 0; }
+
+    .status {
+      position: fixed;
+      top: 10px;
+      left: 10px;
+      right: 10px;
+      display: flex;
+      justify-content: space-between;
+      z-index: 10;
+    }
+
+    .badge {
+      background: rgba(0,0,0,.45);
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+    }
+
+    .hud {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      display: flex;
+      gap: 10px;
+      padding: 14px;
+      justify-content: center;
+      backdrop-filter: blur(8px);
+      background: rgba(0,0,0,.35);
+      z-index: 10;
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 12px;
+      padding: 12px 14px;
+      background: #1e90ff;
+      color: #fff;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .btn:disabled { opacity: .4; cursor: not-allowed; }
+
+    .map-menu {
+      position: fixed;
+      background: #111;
+      border-radius: 12px;
+      padding: 6px;
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      z-index: 15;
+      box-shadow: 0 10px 30px rgba(0,0,0,.6);
+    }
+
+    .map-menu button {
+      background: #1e90ff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 14px;
+      color: #fff;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      display: none;
+      justify-content: center;
+      align-items: center;
+      background: rgba(0,0,0,.7);
+      z-index: 20;
+    }
+
+    .card {
+      width: min(94vw, 760px);
+      background: #111;
+      border-radius: 16px;
+      padding: 12px;
+      max-height: 88vh;
+      overflow-y: auto;
+    }
+
+    .card header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 14px;
+    }
+
+    .close {
+      background: none;
+      border: none;
+      color: #fff;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    video, audio {
+      width: 100%;
+      border-radius: 10px;
+    }
+
+    .slider {
+      position: relative;
+      overflow: hidden;
+      border-radius: 12px;
+      margin-bottom: 14px;
+    }
+
+    .slides {
+      display: flex;
+      transition: transform .3s ease;
+    }
+
+    .slide {
+      min-width: 100%;
+    }
+
+    .slide img {
+      width: 100%;
+      height: 46vh;
+      object-fit: cover;
+      display: block;
+    }
+
+    .nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(0,0,0,.5);
+      border: none;
+      color: #fff;
+      font-size: 24px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+
+    .nav.prev { left: 8px; }
+    .nav.next { right: 8px; }
+
+    .info-text {
+      font-size: 14px;
+      line-height: 1.55;
+      color: #ddd;
+      white-space: pre-line;
+    }
+
+    .permissions {
+      position: fixed;
+      inset: 0;
+      background: #000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 30;
+      text-align: center;
+      padding: 24px;
+    }

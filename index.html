@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+  <title>Байкал экскурсионный — WebAR</title>
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/",
+      "mindar-image-three": "https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-three.prod.js"
+    }
+  }
+  </script>
+
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body>
+  <div id="ar-container"></div>
+
+  <div class="status">
+    <div class="badge" id="markerName">Наведите камеру на страницу</div>
+    <div class="badge" id="state">Ожидание</div>
+  </div>
+
+  <div class="hud">
+    <button class="btn" id="btnInfo" disabled>Объект</button>
+    <button class="btn" id="btnVideo" disabled>Видео</button>
+    <button class="btn" id="btnAudio" disabled>Аудио</button>
+    <button class="btn" id="btnMap" disabled>Локация</button>
+  </div>
+
+  <div class="map-menu" id="mapMenu">
+    <button id="openMap">Карта</button>
+    <button id="openPanorama">Панорама</button>
+  </div>
+
+  <div class="overlay" id="infoOverlay">
+    <div class="card">
+      <header>
+        <strong id="infoTitle"></strong>
+        <button class="close" data-close="info">✕</button>
+      </header>
+
+      <div class="slider">
+        <div class="slides" id="slides"></div>
+        <button class="nav prev" id="prev">‹</button>
+        <button class="nav next" id="next">›</button>
+      </div>
+
+      <div id="infoText" class="info-text"></div>
+    </div>
+  </div>
+
+  <div class="overlay" id="videoOverlay">
+    <div class="card">
+      <header>
+        <strong id="videoTitle"></strong>
+        <button class="close" data-close="video">✕</button>
+      </header>
+      <video id="videoPlayer" controls playsinline></video>
+    </div>
+  </div>
+
+  <div class="overlay" id="audioOverlay">
+    <div class="card">
+      <header>
+        <strong id="audioTitle"></strong>
+        <button class="close" data-close="audio">✕</button>
+      </header>
+      <audio id="audioPlayer" controls></audio>
+    </div>
+  </div>
+
+  <div class="permissions" id="perm">
+    <div>
+      <h2>Запуск WebAR</h2>
+      <p>Нажмите «Начать», чтобы разрешить доступ к камере</p>
+      <button class="btn" id="beginAR">Начать</button>
+    </div>
+  </div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
